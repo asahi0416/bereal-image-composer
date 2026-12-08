@@ -1,0 +1,34 @@
+# BeReal Dual Viewer & Exporter
+
+> Exact BeReal dual-camera (A-side / B-side) compositor & exporter based on BeReal Android v3.89.0 (`vg1.b`, `xg8`, `a46.b`, `oh6.c`, `w36`).
+> Output resolution is fixed to `1080x1440` (3:4).
+
+## URL Query Parameters for AI Agents & Automation
+
+You can control the web app directly via URL query parameters. When opened in a browser, the app automatically loads the specified images, applies all options, renders the composite on `<canvas id="preview-canvas">`, and optionally triggers download.
+
+### Parameters
+
+| Parameter | Type / Values | Default | Description |
+|---|---|---|---|
+| `a` | URL or `data:image/...` | - | Primary (A-side) image URL. External URLs are loaded with CORS and automatically fall back to `/api/proxy?url=...` on Vercel. |
+| `b` | URL or `data:image/...` | - | Secondary (B-side) image URL. |
+| `swap` | `0` \| `1` (`true` \| `false`) | `0` | `0`: A-side as background, B-side as PiP. `1`: B-side as background, A-side as PiP. |
+| `style` | `classic` \| `new` | `classic` | `classic`: PiP width 30% (324x432px), margin 44px, radius 44px, 5.5px black border, bg radius 66px. `new`: PiP width 34% (367.2x489.6px), margin 55px, radius 55px, 5.5px white 20% border + 30px shadow, bg radius 82.5px. |
+| `roundBg` | `1` \| `0` (`true` \| `false`) | `1` | Clip outer background corners (`66px` for classic, `82.5px` for new). |
+| `corner` | `top-left` \| `top-right` \| `bottom-left` \| `bottom-right` | `top-left` | PiP window corner position (`top-left` is BeReal standard). |
+| `watermark` | `0` \| `1` (`true` \| `false`) | `0` | `1`: Draws the official `BeReal.` white logo at bottom-center (height 32px, bottom margin 24px, alpha 0.5, SCREEN blend). |
+| `format` | `jpeg` \| `png` | `jpeg` | Export image format (`jpeg` uses quality 100). |
+| `view` | `default` \| `clean` | `default` | `clean`: Hides the header and control sidebar, displaying only the `1080x1440` composite canvas. |
+| `autoDownload` | `0` \| `1` (`true` \| `false`) | `0` | `1`: Automatically downloads `bereal-<timestamp>.<ext>` once images finish rendering. |
+
+### Examples
+
+1. **Standard BeReal composite (clean view for screenshot / preview)**:
+   `/?a=https://example.com/primary.jpg&b=https://example.com/secondary.jpg&view=clean`
+
+2. **Swapped (B-side on background) with official watermark and auto-download**:
+   `/?a=https://example.com/primary.jpg&b=https://example.com/secondary.jpg&swap=1&watermark=1&autoDownload=1`
+
+3. **Modern style (34% PiP + shadow) as transparent PNG**:
+   `/?a=https://example.com/primary.jpg&b=https://example.com/secondary.jpg&style=new&format=png`

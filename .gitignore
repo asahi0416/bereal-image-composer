@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Environment / Vercel
+.vercel
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

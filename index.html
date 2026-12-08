@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BeReal Dual Viewer & Exporter (1080x1440). Supports URL parameters: ?a=<url>&b=<url>&swap=0|1&style=classic|new&roundBg=1|0&corner=top-left|top-right|bottom-left|bottom-right&watermark=0|1&format=jpeg|png&view=default|clean&autoDownload=0|1. See /llms.txt for full AI usage guide."
+    />
+    <link rel="alternate" type="text/plain" title="AI Agent Usage Guide (llms.txt)" href="/llms.txt" />
+    <title>BeReal Dual Viewer &amp; Exporter</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <!--
+      AI AGENT / AUTOMATION GUIDE (see also /llms.txt):
+      Query Parameters:
+        - a: Primary (A-side) image URL or data:image/...
+        - b: Secondary (B-side) image URL or data:image/...
+        - swap: 0|1 (1 = B-side on background)
+        - style: classic|new (classic=30% PiP + black border, new=34% PiP + shadow + white 20% border)
+        - roundBg: 1|0 (clip background corners)
+        - corner: top-left|top-right|bottom-left|bottom-right
+        - watermark: 0|1 (1 = draw BeReal. logo at bottom-center)
+        - format: jpeg|png
+        - view: default|clean (clean = canvas only, hides header and sidebar)
+        - autoDownload: 0|1 (1 = auto-download composite image after load)
+    -->
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-title">BeReal.</span>
+          <span class="brand-badge">Dual Viewer &amp; Exact Exporter (v3.89.0 Spec)</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-swap" class="btn btn-secondary" type="button" title="A面とB面を入れ替える">
+            ⇄ A/B面をスワップ
+          </button>
+          <button id="btn-export" class="btn btn-primary" type="button" disabled>
+            画像をエクスポート
+          </button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <!-- Left: Image Inputs & Exact Spec Controls -->
+        <aside class="control-panel">
+          <section class="panel-section">
+            <h2>1. 画像を読み込む</h2>
+            <div class="drop-grid">
+              <label class="drop-zone" id="drop-a" for="file-a">
+                <input id="file-a" type="file" accept="image/*" hidden />
+                <div class="drop-thumb-wrap">
+                  <img id="thumb-a" class="drop-thumb hidden" alt="A面" />
+                  <span class="drop-placeholder" id="placeholder-a">A面 (Primary)<br /><small>クリック or ドロップ</small></span>
+                </div>
+                <span class="drop-label">A面: <strong id="name-a">未選択</strong></span>
+              </label>
+
+              <label class="drop-zone" id="drop-b" for="file-b">
+                <input id="file-b" type="file" accept="image/*" hidden />
+                <div class="drop-thumb-wrap">
+                  <img id="thumb-b" class="drop-thumb hidden" alt="B面" />
+                  <span class="drop-placeholder" id="placeholder-b">B面 (Secondary)<br /><small>クリック or ドロップ</small></span>
+                </div>
+                <span class="drop-label">B面: <strong id="name-b">未選択</strong></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <h2>2. 本家仕様パラメータ (vg1.b準拠)</h2>
+
+            <div class="control-group">
+              <label>現在の背景 (A/B面状態)</label>
+              <div class="segmented" id="seg-primary">
+                <button type="button" data-val="a" class="active">A面が背景</button>
+                <button type="button" data-val="b">B面が背景</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>PiP スタイル (APK p5フラグ)</label>
+              <div class="segmented" id="seg-style">
+                <button type="button" data-val="classic" class="active">標準 (30% / 黒枠)</button>
+                <button type="button" data-val="new">新UI (34% / 影+白枠)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="toggle-row">
+                <span>背景の角丸クリップ (p3フラグ)</span>
+                <input id="chk-bg-round" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="control-group">
+              <label class="toggle-row">
+                <span>BeReal. ロゴ透かし (a46.b準拠)</span>
+                <input id="chk-watermark" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="control-group">
+              <label>小窓位置 (標準は左上固定)</label>
+              <div class="segmented" id="seg-corner">
+                <button type="button" data-val="top-left" class="active">左上</button>
+                <button type="button" data-val="top-right">右上</button>
+                <button type="button" data-val="bottom-left">左下</button>
+                <button type="button" data-val="bottom-right">右下</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>保存フォーマット</label>
+              <div class="segmented" id="seg-format">
+                <button type="button" data-val="jpeg" class="active">JPEG (Q100)</button>
+                <button type="button" data-val="png">PNG (透過対応)</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section spec-box">
+            <h3>適用中の計算値 (1080px基準)</h3>
+            <dl class="spec-list" id="spec-readout">
+              <dt>出力解像度</dt><dd id="spec-res">1080 × 1440 px</dd>
+              <dt>小窓サイズ</dt><dd id="spec-pip">324.0 × 432.0 px (30%)</dd>
+              <dt>小窓マージン</dt><dd id="spec-margin">44.0 px (16dp×2.75)</dd>
+              <dt>小窓角丸</dt><dd id="spec-pip-radius">44.0 px</dd>
+              <dt>背景角丸</dt><dd id="spec-bg-radius">66.0 px (24dp×2.75)</dd>
+              <dt>小窓枠線</dt><dd id="spec-border">5.5 px / #000000</dd>
+            </dl>
+          </section>
+        </aside>
+
+        <!-- Right: Live Interactive Preview -->
+        <section class="preview-stage">
+          <div class="preview-hint">
+            小窓をクリックすると <strong>A面 / B面</strong> を切り替えます（本家UI準拠）
+          </div>
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="preview-canvas" width="1080" height="1440"></canvas>
+            <div class="empty-overlay" id="empty-overlay">
+              <p>左側のパネルから A面・B面 の画像を2枚読み込んでください</p>
+              <small>※ 1枚のみでも背景表示のプレビュー・保存が可能です</small>
+            </div>
+          </div>
+          <div id="status-bar" class="status-bar"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
