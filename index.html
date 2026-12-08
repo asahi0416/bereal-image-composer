@@ -10,6 +10,28 @@
     <link rel="alternate" type="text/plain" title="AI Agent Usage Guide (llms.txt)" href="/llms.txt" />
     <title>BeReal Dual Viewer &amp; Exporter</title>
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "BeReal Dual Viewer & Exporter",
+        "applicationCategory": "MultimediaApplication",
+        "description": "Composite and export dual-camera (A-side / B-side) BeReal photos in exact 1080x1440 (3:4) resolution. Pass URL query parameters to load images and render automatically: ?a=<primary_url>&b=<secondary_url>&swap=0|1&style=classic|new&roundBg=1|0&corner=top-left|top-right|bottom-left|bottom-right&watermark=1|0&format=jpeg|png&view=default|clean&autoDownload=0|1",
+        "url": "/",
+        "featureList": [
+          "a: Primary (A-side) image URL or data:image/...",
+          "b: Secondary (B-side) image URL or data:image/...",
+          "swap: 0 (A background) or 1 (B background)",
+          "style: classic (default, 30% PiP + black border) or new (34% PiP + shadow)",
+          "roundBg: 1 (default) or 0",
+          "corner: top-left (default), top-right, bottom-left, bottom-right",
+          "watermark: 1 (default, BeReal. logo) or 0",
+          "format: jpeg (default, Q100) or png",
+          "view: default or clean (canvas only)",
+          "autoDownload: 0 (default) or 1"
+        ]
+      }
+    </script>
     <!--
       AI AGENT / AUTOMATION GUIDE (see also /llms.txt):
       Query Parameters:
@@ -131,6 +153,30 @@
               <dt>小窓枠線</dt><dd id="spec-border">5.5 px / #000000</dd>
             </dl>
           </section>
+
+          <details class="panel-section spec-box ai-guide-box">
+            <summary>URL Parameters / AI Usage Guide</summary>
+            <div class="ai-guide-content">
+              <p>
+                Open this page with URL query parameters to automatically load A/B-side images,
+                render the 1080×1440 composite on <code>#preview-canvas</code>, and optionally download.
+              </p>
+              <pre><code>/?a=&lt;IMAGE_A_URL&gt;&amp;b=&lt;IMAGE_B_URL&gt;&amp;swap=0&amp;style=classic&amp;roundBg=1&amp;corner=top-left&amp;watermark=1&amp;format=jpeg&amp;view=clean&amp;autoDownload=0</code></pre>
+              <ul>
+                <li><code>a</code>: Primary (A-side) image URL or <code>data:image/...</code> (CORS fallback via <code>/api/proxy</code>)</li>
+                <li><code>b</code>: Secondary (B-side) image URL or <code>data:image/...</code></li>
+                <li><code>swap</code>: <code>0</code> (default, A on background) | <code>1</code> (B on background)</li>
+                <li><code>style</code>: <code>classic</code> (default, 30% PiP, black border) | <code>new</code> (34% PiP, shadow)</li>
+                <li><code>roundBg</code>: <code>1</code> (default, rounded background) | <code>0</code> (square)</li>
+                <li><code>corner</code>: <code>top-left</code> (default) | <code>top-right</code> | <code>bottom-left</code> | <code>bottom-right</code></li>
+                <li><code>watermark</code>: <code>1</code> (default, BeReal. logo) | <code>0</code> (no logo)</li>
+                <li><code>format</code>: <code>jpeg</code> (default, quality 100) | <code>png</code></li>
+                <li><code>view</code>: <code>default</code> | <code>clean</code> (hides sidebar/header, shows canvas only)</li>
+                <li><code>autoDownload</code>: <code>0</code> (default) | <code>1</code> (auto-download on load)</li>
+              </ul>
+              <p><a href="/llms.txt" target="_blank" rel="noopener">Full specification (/llms.txt)</a></p>
+            </div>
+          </details>
         </aside>
 
         <!-- Right: Live Interactive Preview -->

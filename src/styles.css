@@ -353,3 +353,46 @@ body.view-clean .preview-stage {
 body.view-clean .canvas-frame {
   height: min(92vh, 960px);
 }
+
+.ai-guide-box summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.ai-guide-content {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.ai-guide-content p {
+  margin: 0 0 8px;
+}
+
+.ai-guide-content pre {
+  margin: 0 0 8px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+.ai-guide-content ul {
+  margin: 0 0 8px;
+  padding-left: 16px;
+}
+
+.ai-guide-content code {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.ai-guide-content a {
+  color: var(--text);
+}
