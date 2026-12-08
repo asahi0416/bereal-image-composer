@@ -19,7 +19,7 @@
         - style: classic|new (classic=30% PiP + black border, new=34% PiP + shadow + white 20% border)
         - roundBg: 1|0 (clip background corners)
         - corner: top-left|top-right|bottom-left|bottom-right
-        - watermark: 0|1 (1 = draw BeReal. logo at bottom-center)
+        - watermark: 0|1 (1 = draw BeReal. logo at bottom-center, default: 1)
         - format: jpeg|png
         - view: default|clean (clean = canvas only, hides header and sidebar)
         - autoDownload: 0|1 (1 = auto-download composite image after load)
@@ -97,7 +97,7 @@
             <div class="control-group">
               <label class="toggle-row">
                 <span>BeReal. ロゴ透かし (a46.b準拠)</span>
-                <input id="chk-watermark" type="checkbox" />
+                <input id="chk-watermark" type="checkbox" checked />
               </label>
             </div>
 

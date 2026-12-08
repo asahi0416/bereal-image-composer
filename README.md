@@ -35,7 +35,7 @@ https://<your-domain>/?a=<A面URL>&b=<B面URL>&swap=0&style=classic&roundBg=1&co
 | `style` | `classic` \| `new` | `classic` | 小窓サイズ・枠線スタイル |
 | `roundBg` | `1` \| `0` | `1` | 背景の角丸クリップ有無 |
 | `corner` | `top-left` \| `top-right` \| `bottom-left` \| `bottom-right` | `top-left` | 小窓の配置コーナー |
-| `watermark` | `0` \| `1` | `0` | `BeReal.` ロゴ透かしの有無 |
+| `watermark` | `0` \| `1` | `1` | `BeReal.` ロゴ透かしの有無 |
 | `format` | `jpeg` \| `png` | `jpeg` | 出力フォーマット |
 | `view` | `default` \| `clean` | `default` | `clean` で操作パネルを隠し画像のみ表示 |
 | `autoDownload` | `0` \| `1` | `0` | `1` で読み込み完了後に自動ダウンロード |

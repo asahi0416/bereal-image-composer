@@ -32,7 +32,7 @@ const state: AppState = {
     styleMode: "classic",
     roundBackground: true,
     pipCorner: "top-left",
-    showWatermark: false,
+    showWatermark: true,
   },
   format: "jpeg",
   lastSpec: null,
